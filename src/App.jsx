@@ -5,6 +5,7 @@ import Routers from "./router"
 import { useSelector } from "react-redux"
 import { selectCurrentToken } from "@modules/Auth/authSlice"
 import 'react-toastify/dist/ReactToastify.css';
+import "./App.css"
 
 import { ToastContainer } from 'react-toastify';
 

@@ -11,38 +11,30 @@ import { userRolesConfig } from "@router/config/roles";
 
 
 export const SideMenu = ({ collapsed }) => {
-    
+
     const [openKeys, setOpenKeys] = useState([]);
     const [activeTab, setActiveTab] = useState('')
-    
+
     // ==========  Dynamic Items & Keys
     const [dynamicKeys, setDynamicKeys] = useState([])
     const [items, setItems] = useState([])
-    
+
     const navigate = useNavigate();
     const route = useLocation()
     const ProfileName = useSelector(selectCurrentUser)
     const role = useSelector(selectCurrentUserRole)
+    console.log(role === "superAdmin", 'iiiii');
 
-    // useEffect(() => {
-    //     if (role === userRolesConfig.ADMIN) {
-    //         setDynamicKeys(adminKeys)
-    //         setItems(adminItems(collapsed))
-    //     } else if (role === userRolesConfig.USER) {
-    //         setDynamicKeys(clientKeys)
-    //         setItems(clientItems(collapsed))
-    //     }
-    // }, [collapsed])
+
     useEffect(() => {
-        let role ='admin'
-        if (role === 'admin') {
+        if (role === userRolesConfig.SUPERADMIN || role === userRolesConfig.ADMIN) {
             setDynamicKeys(adminKeys)
             setItems(adminItems(collapsed))
         } else if (role === userRolesConfig.USER) {
             setDynamicKeys(clientKeys)
             setItems(clientItems(collapsed))
         }
-    }, [collapsed])
+    }, [collapsed, role])
 
 
     useEffect(() => {
@@ -78,34 +70,61 @@ export const SideMenu = ({ collapsed }) => {
     }
 
     return (
-        <Fragment>
-            {/* <Profile> 
-                <div>
-                    <MenuImageProfile className={collapsed ? 'active' : ''}>
-                        <img src={MainLogo} alt="Profile" />
-                    </MenuImageProfile>
-                    {!collapsed && (
-                        <>
-                            <p style={{ fontSize: "16px", color: "#545454",textTransform:'capitalize' }}>{ProfileName}</p>
-                            <p style={{ fontSize: "11px",textTransform:'capitalize',color:"blue"}}>{role}</p>
-                        </>
-                    )}
-                </div>
-            </Profile> */}
-            <div style={{ margin: "auto", width: "82%" }}>
-                <Divider style={{ background: "rgb(232 232 232 / 11%)" }} />
-            </div>
-            <MenuHolder>
-                <Menu
-                    onClick={onClick}
-                    openKeys={openKeys}
-                    onOpenChange={onOpenChange}
-                    selectedKeys={[activeTab]}
-                    mode="inline"
-                    items={items}
-                />
-            </MenuHolder>
-        </Fragment>
+    <Fragment>
+      <Profile collapsed={collapsed}>
+        {" "}
+        {/* Remove When there is no Profile Img*/}
+        <div>
+          {/* <MenuImageProfile className={collapsed ? "active" : ""}>
+            <img src={imageSrc} alt="Profile" />
+          </MenuImageProfile> */}
+        </div>
+      </Profile>
+
+      {/* <p style={{ fontSize: "16px", color: "#545454", textAlign: "center" }}>
+        Administrator
+      </p> */}
+
+      {!collapsed && (
+        <>
+          <p
+            style={{
+              fontSize: "18px",
+              color: "#fff",
+              textTransform: "capitalize",
+              textAlign: "center",
+              fontWeight: "500",
+              marginBottom: "2px"
+            }}
+          >
+            {/* {userDetails ? userDetails?.userNmae : UserName} */}
+          </p>
+          <p
+            style={{
+              fontSize: "11px",
+              color: "#fff",
+              textTransform: "uppercase",
+              textAlign: "center",
+              fontWeight: "300",
+            }}
+          >
+            {/* {userDetails ? userDetails?.roles : RoleName} */}
+          </p>
+        </>
+      )}
+
+      <MenuHolder>
+        <Menu
+          onClick={onClick}
+          openKeys={openKeys}
+          onOpenChange={onOpenChange}
+          selectedKeys={[activeTab]}
+          mode="inline"
+          items={items}
+          className="custom-sidebar-menu"
+        />
+      </MenuHolder>
+    </Fragment>
     )
 }
 

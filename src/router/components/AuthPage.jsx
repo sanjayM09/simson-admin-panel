@@ -15,20 +15,22 @@ const AuthPage = ({ isAuthenticated }) => {
 
     const role = useSelector(selectCurrentUserRole);
     // const role = "Admin"
-    console.log(role,'rolewuuu');
+    console.log(role, 'rolewuuu');
     const [authRoutePages, setAuthRoutePages] = useState([]);
-  
     useEffect(() => {
-        if(isAuthenticated){
-            if (role === userRolesConfig.ADMIN) {
+        if (isAuthenticated) {
+            if (role === userRolesConfig.SUPERADMIN) {
                 setAuthRoutePages(adminAuthenticated);
-              } else if (role === userRolesConfig.USER) {
+            }
+            else if (role === userRolesConfig.ADMIN) {
+                setAuthRoutePages(adminAuthenticated);
+            } else if (role === userRolesConfig.USER) {
                 setAuthRoutePages(userAuthenticated);
-              }
+            }
         }
-     
-    }, [role,isAuthenticated]);
-  
+
+    }, [role, isAuthenticated]);
+
     return (
         <PageFlex>
             {isAuthenticated && (

@@ -7,15 +7,18 @@ export const MainLayout = styled.section`
   display: flex;
   width: 100%;
   overflow: hidden;
-  transition: 0.5s;
-  /* overflow-y: hidden !important; */
+  transition: all 0.2s; 
 `;
+
 export const ImageProfile = styled.div`
   cursor: pointer;
+  transition: all 0.2s;
+  
   & img {
     width: 50px;
     margin: auto;
     border-radius: 50%;
+    transition: all 0.2s;
   }
 `;
 
@@ -30,6 +33,7 @@ export const NotificationsAlert = styled.div`
   background-color: #fff;
   box-shadow: rgb(0 0 0 / 14%) 0px 1px 2px 0px;
   border-radius: 50%;
+  transition: all 0.2s;
 
   & svg {
     color: rgb(84, 84, 84);
@@ -40,6 +44,7 @@ export const NotificationsAlert = styled.div`
     }
   }
 `;
+
 export const MenuImageProfile = styled.div`
   width: 80px;
   height: 80px;
@@ -48,7 +53,7 @@ export const MenuImageProfile = styled.div`
   overflow: hidden;
   margin-bottom: 20px;
   box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
-  transition: 0.3s;
+  transition: all 0.2s;
 
   & img {
     position: absolute;
@@ -66,18 +71,28 @@ export const MenuImageProfile = styled.div`
 `;
 
 export const MenuHolder = styled.div`
-  /* height:calc(100vh - 300px);  
-    overflow-y: auto; */
   margin-top: 10px;
-  height: calc(-223px + 100vh);
+  height: calc(100vh - 153px);
   overflow: auto;
-
-  /* .ant-menu .ant-menu-submenu-arrow::after {
-    transform: rotate(-45deg) translateY(2.5px);
-}
-.ant-menu-inline .ant-menu-submenu-arrow::before {
-    transform: rotate(45deg) translateX(-0.5px) translateY(-3px);
-} */
+  transition: all 0.2s;
+  
+  /* Custom scrollbar */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+  }
 `;
 
 export const Profile = styled.div`
@@ -88,12 +103,27 @@ export const Profile = styled.div`
   margin: 20px 0 10px 0px;
   gap: 10px;
   padding: 5px 20px;
+  transition: all 0.2s;
+  
+  &.collapsed {
+    padding: 5px 10px;
+    justify-content: center;
+  }
 `;
 
 export const MenuText = styled.div`
   font-size: 16px;
   color: #545454;
   padding-left: 7px;
+  transition: all 0.2s;
+  overflow: hidden;
+  white-space: nowrap;
+
+  &.collapsed {
+    width: 0;
+    padding-left: 0;
+    opacity: 0;
+  }
 `;
 
 export const HeaderNav = styled.div`
@@ -102,8 +132,22 @@ export const HeaderNav = styled.div`
   background: #fff;
   padding: 13px 21px;
   z-index: 999;
+  transition: all 0.2s;
+  
   & p {
     padding-left: 10px;
+  }
+  
+  & h3 {
+    transition: all 0.2s;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  
+  /* Collapsed state styling */
+  &.collapsed {
+    justify-content: center;
+    padding: 13px 10px;
   }
 `;
 
@@ -156,30 +200,37 @@ export const SideMenuLayout = styled(Layout.Sider)`
   left: 0;
   top: 0;
   bottom: 0;
+  z-index: 1000;
+  transition: all 0.2s;
 
   @media (max-width: 900px) {
     display: none;
   }
 
   .ant-btn-text:not(:disabled):not(.ant-btn-disabled):hover {
-    background-color: #df1f26;
-    color: #df1f26 !important;
+    background-color: ${THEME.primary_color};
+    color: ${THEME.primary_color} !important;
   }
+  
   .ant-btn {
     border-radius: 0px !important;
+    transition: all 0.2s;
   }
+  
   .anticon svg {
     font-size: 18px;
     color: #545454 !important;
   }
+  
   .ant-layout .ant-layout-sider-children {
     background: #fff !important;
   }
+  
   .ant-layout-sider-children {
     background: #fff !important;
-    /* box-shadow: 0 0 4px 4px rgba(0, 0, 0, 0.08) */
     border-right: 1px solid #e8e8e8;
   }
+  
   .ant-menu-dark {
     background: #fff !important;
   }
@@ -192,7 +243,7 @@ export const SideMenuLayout = styled(Layout.Sider)`
 
   .ant-menu .ant-menu-item {
     border-radius: 0% !important;
-    /* border-right: 1px solid; */
+    transition: all 0.2s;
   }
 
   .ant-menu-light .ant-menu-item-selected {
@@ -200,31 +251,47 @@ export const SideMenuLayout = styled(Layout.Sider)`
     background-color: ${THEME.primary_color}!important;
     color: #fff;
   }
+  
   .ant-menu-light .ant-menu-submenu-selected > .ant-menu-submenu-title {
     color: ${THEME.primary_color} !important;
   }
+  
   .ant-menu-light
     .ant-menu-item:not(.ant-menu-item-selected):not(
       .ant-menu-submenu-selected
     ):hover {
-    color: #2196f3 !important;
-  }
-  .ant-menu-light:not(.ant-menu-horizontal)
-    .ant-menu-item:not(.ant-menu-item-selected):hover {
-    background: #00000000 !important;
     color: ${THEME.primary_color} !important;
   }
-  .ant-menu-light:not(.ant-menu-horizontal) .ant-menu-submenu-title:hover {
-    background-color: transparent !important;
+  
+  .ant-menu-light:not(.ant-menu-horizontal)
+    .ant-menu-item:not(.ant-menu-item-selected):hover {
+    background: #f0f0f0 !important;
+    color: ${THEME.primary_color} !important;
   }
+  
+  .ant-menu-light:not(.ant-menu-horizontal) .ant-menu-submenu-title:hover {
+    background-color: #f0f0f0 !important;
+  }
+  
   .ant-menu-light.ant-menu-inline .ant-menu-sub.ant-menu-inline {
     background-color: transparent !important;
   }
+  
   .ant-menu-item .ant-menu-item-icon + span {
     margin-inline-start: 20px !important;
+    transition: all 0.2s;
   }
+  
   .ant-menu .ant-menu-submenu-title .ant-menu-item-icon + span {
     margin-inline-start: 20px !important;
+    transition: all 0.2s;
+  }
+
+  &.ant-layout-sider-collapsed .ant-menu-item .ant-menu-item-icon + span,
+  &.ant-layout-sider-collapsed .ant-menu .ant-menu-submenu-title .ant-menu-item-icon + span {
+    opacity: 0;
+    width: 0;
+    margin-inline-start: 0 !important;
   }
 `;
 
@@ -233,14 +300,23 @@ export const TopHeader = styled(Layout.Header)`
   box-shadow: 0 0 4px 4px rgba(0, 0, 0, 0.08) !important;
   background: ${THEME.white};
   line-height: 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 999;
+  transition: all 0.2s;
 `;
 
 export const BodyContent = styled(Layout.Content)`
-  height: 80vh;
+  height: calc(100vh - 70px);
   overflow-y: auto;
+  margin-top: 70px; 
+  transition: all 0.2s;
+  
   & .ant-menu-item-icon {
     font-size: 20px !important;
   }
+  
   & .ant-menu .ant-menu-item .ant-menu-item-icon {
     font-size: 20px !important;
   }
@@ -250,6 +326,23 @@ export const BodyContent = styled(Layout.Content)`
       width: 100% !important;
       margin: 0 !important;
     }
+  }
+  
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
   }
 `;
 
@@ -277,12 +370,14 @@ export const BtnProfile = styled.div`
   align-items: center;
   justify-content: flex-end;
   padding-right: 20px;
+  transition: all 0.2s;
 
   & h1 {
     display: flex;
     justify-content: flex-start;
     font-weight: 600;
     padding-right: 9px;
+    margin: 0;
   }
 
   & svg {
@@ -299,3 +394,7 @@ export const BtnProfile = styled.div`
     color: "white";
   }
 `;
+export const BodyLayout = styled(Layout)`
+    height:100vh;
+    overflow-y:scroll;
+`
